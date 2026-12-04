@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cyberlens}
+      POSTGRES_USER: ${POSTGRES_USER:-cyberlens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_only_change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - cyberlens_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cyberlens} -d ${POSTGRES_DB:-cyberlens}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  cyberlens_db:
