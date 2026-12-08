@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-08
+
+- Connected threat explorer search and category filtering to the FastAPI catalog.
+- Added API loading, validation, error and retry handling with service tests.
+- Documented the frontend API base URL.
+
 ## 0.1.0 — 2026-12-04
 
 - Added the initial responsive public learning experience and 30-topic catalog.
