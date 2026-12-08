@@ -3,7 +3,8 @@ export interface ThreatSummary {
   name: string;
   category: string;
   difficulty: 'Beginner' | 'Intermediate';
-  minutes: number;
+  status: 'published' | 'overview';
+  minutes: number | null;
   summary: string;
 }
 
@@ -19,7 +20,8 @@ function isThreatSummary(value: unknown): value is ThreatSummary {
     && typeof item.name === 'string'
     && typeof item.category === 'string'
     && (item.difficulty === 'Beginner' || item.difficulty === 'Intermediate')
-    && typeof item.minutes === 'number'
+    && (item.status === 'published' || item.status === 'overview')
+    && (item.minutes === null || typeof item.minutes === 'number')
     && typeof item.summary === 'string';
 }
 

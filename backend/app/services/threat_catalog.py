@@ -13,8 +13,11 @@ def slugify(name: str) -> str:
 
 
 THREATS = [ThreatPublic(slug=slugify(name), name=name, category=category,
-    difficulty="Beginner" if index < 6 else "Intermediate", minutes=5 + (index % 4) * 2,
-    summary=f"Learn how {name.lower()} can affect someone and what practical steps may help.")
+    difficulty="Beginner" if index < 6 else "Intermediate",
+    status="published" if slugify(name) == "email-phishing" else "overview",
+    minutes=5 if slugify(name) == "email-phishing" else None,
+    summary=("Learn how deceptive emails use trust and pressure, how to verify requests, and what to do if information was shared."
+        if slugify(name) == "email-phishing" else f"A topic overview of {name.lower()}. Detailed, reviewed lesson content is still in development."))
     for category, names in GROUPS for index, name in enumerate(names)]
 
 

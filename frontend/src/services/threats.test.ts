@@ -6,6 +6,7 @@ const record = {
   name: 'Email phishing',
   category: 'Phishing & impersonation',
   difficulty: 'Beginner',
+  status: 'published',
   minutes: 5,
   summary: 'Learn the warning signs.',
 };

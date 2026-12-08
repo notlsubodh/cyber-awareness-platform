@@ -24,7 +24,7 @@ python -m uvicorn app.main:app --reload --port 8000
 
 Visit http://localhost:5173. The public API docs are at http://localhost:8000/docs. PostgreSQL is not yet connected to app services; the Compose file prepares a local database for the next implementation phase.
 
-The threat explorer loads catalog results from FastAPI. Its default API address is `http://localhost:8000/api/v1`; to change it, copy `frontend/.env.example` to `frontend/.env` and edit `VITE_API_BASE_URL`.
+The threat explorer loads catalog results from FastAPI. Its default API address is `http://localhost:8000/api/v1`; to change it, copy `frontend/.env.example` to `frontend/.env` and edit `VITE_API_BASE_URL`. The dashboard and saved list are guest-only and persist in versioned local browser storage.
 
 ## Learning experience
 

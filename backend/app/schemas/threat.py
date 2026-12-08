@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict
 
 
@@ -7,5 +9,6 @@ class ThreatPublic(BaseModel):
     name: str
     category: str
     difficulty: str
-    minutes: int
+    status: Literal["published", "overview"]
+    minutes: int | None
     summary: str
